@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="chrome-glow">
+      <feGaussianBlur stdDeviation="1.2" result="blur1"/>
+      <feColorMatrix type="matrix" values="0 0 1 0 0  0 1 1 0 0  1 1 1 0 0  0 0 0 2 0" in="blur1" result="cyan-glow"/>
+      <feMerge>
+        <feMergeNode in="cyan-glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#cccccc"/>
+      <stop offset="60%" stop-color="#aaaaaa"/>
+      <stop offset="100%" stop-color="#eeeeee"/>
+    </linearGradient>
+  </defs>
+  <!-- Black background -->
+  <rect width="64" height="64" rx="10" fill="#000000"/>
+  <!-- Chrome glow outer text -->
+  <text
+    x="32" y="43"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="28"
+    font-weight="900"
+    fill="none"
+    stroke="rgba(0,200,255,0.5)"
+    stroke-width="3"
+    filter="url(#glow)"
+    letter-spacing="-2"
+  >R3F</text>
+  <!-- Chrome fill text -->
+  <text
+    x="32" y="43"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="28"
+    font-weight="900"
+    fill="url(#chrome)"
+    stroke="#e0e0e0"
+    stroke-width="0.5"
+    letter-spacing="-2"
+  >R3F</text>
+</svg>
